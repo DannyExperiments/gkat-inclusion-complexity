@@ -2,6 +2,7 @@
 
 <!-- verification-workflow-badges -->
 [![Repository verification](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/verify.yml) [![Finite diagnostic](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/diagnostics.yml/badge.svg)](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/diagnostics.yml) [![Partial Lean check](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/lean.yml/badge.svg)](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/lean.yml) [![PDF build](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/gkat-inclusion-complexity/actions/workflows/pdf.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649947.svg)](https://doi.org/10.5281/zenodo.24649947)
 <!-- /verification-workflow-badges -->
 
 Language inclusion for GKAT syntax trees is NL-complete over any fixed nonempty primitive test and action alphabets. [Original question](https://arxiv.org/html/2405.07505v1#S7)
@@ -14,7 +15,7 @@ Language inclusion for GKAT syntax trees is NL-complete over any fixed nonempty 
 - [Mathematics audit](audits/MATHEMATICS.md) · [Related-work audit](audits/PRIORITY.md)
 - [Reproducibility](REPRODUCIBILITY.md) · [Claims and evidence](CLAIMS_EVIDENCE_MATRIX.md) · [Citation](CITATION.cff)
 
-This private release candidate records catalog Q3560.
+Catalog entry Q3560.
 
 <!-- rotating-coordinate-model -->
 

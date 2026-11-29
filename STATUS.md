@@ -1,3 +1,5 @@
-# Status
+# Review and publication status
 
-Private release candidate for catalog Q3560. The paper and original proof provide the full argument. Lean 4.30 checks guarded-word position arithmetic. The independent reviews and exact finite replay document the local validation. Remote CI and publication identifiers await authorized release.
+Guarded Kleene algebra with tests has NL-complete language inclusion. The mathematical argument and literature search were independently reviewed within the project. The manuscript has not undergone external peer review. The scope of the Lean formalization and computational checks is recorded in the [claims matrix](CLAIMS_EVIDENCE_MATRIX.md).
+
+[Audited version 1.0.0](https://github.com/DannyExperiments/gkat-inclusion-complexity/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24649947)
