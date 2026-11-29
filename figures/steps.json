@@ -1,0 +1,7 @@
+{"title":"How two guarded programs check a walk",
+ "tabs":["Encoding","First scan","Shifted scan","Inclusion"],
+ "steps":[
+ ["Encode a walk with a two-zero footer",["1 + k index bits|Vertex block","Even number of blocks|Starts s, ends t","0 then 0|Two footer atoms"],"Every action between atoms is p. At a block boundary the test distinguishes another vertex from the footer."],
+ ["E checks the even-position edges",["Read blocks 0, 1","Read blocks 2, 3","Reach the second 0"],"E also checks valid codes and endpoints. It accepts exactly when its scan reaches the final atom."],
+ ["F starts one block later",["Skip block 0","Read blocks 1, 2|then blocks 3, 4","On bad edge|Drain to second 0"],"With all shifted edges valid, F stops at the first 0 and its trace is a proper prefix of the guarded word."],
+ ["An E-word outside F is a walk",["E: even edges valid","Outside F: odd valid","All edges valid"],"The added loop at t only pads parity. Absence of counterexample words is directed nonreachability."]]}

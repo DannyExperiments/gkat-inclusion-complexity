@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript associated with this release."
+title: "Guarded Kleene algebra with tests has NL-complete language inclusion"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/gkat-inclusion-complexity"
+doi: "10.5281/zenodo.24649947"
+preferred-citation:
+  type: article
+  title: "Guarded Kleene algebra with tests has NL-complete language inclusion"
+  authors:
+    - name: "DannyExperiments"
+  doi: "10.5281/zenodo.24649947"

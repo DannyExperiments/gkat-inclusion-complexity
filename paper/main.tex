@@ -1,0 +1,55 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[GKAT inclusion complexity]{Guarded Kleene algebra with tests has NL-complete language inclusion}
+\begin{document}
+\begin{abstract}
+Guarded-language inclusion for GKAT expressions is complete for nondeterministic logarithmic space over every fixed nonempty test and action alphabet. We reduce directed nonreachability to inclusion using two structured programs that check alternate edges of a candidate walk. A two-atom footer lets the second program distinguish a full word from a successful proper prefix.
+\end{abstract}
+\maketitle
+
+\section{Model and statement}
+Rooduijn, Kozen and Silva show that inclusion is in NL for GKAT expressions over fixed alphabets, and ask if that upper bound is optimal \cite[\S\S6--7]{rks}. Use their guarded-string semantics, in which a finite result starts and ends with an atom and alternates atoms and primitive actions. A test constrains the current atom, a primitive action advances to the next atom, and concatenation fuses the common boundary atom. Guarded choice reads the current atom and follows one branch. A guarded while loop exits when its test is false. By these clauses, successful termination accepts precisely the trace consumed, including its final atom. A successful proper prefix does not imply acceptance of a longer guarded word.
+
+\begin{theorem}
+The language inclusion problem for GKAT syntax trees is NL-complete under deterministic logspace many-one reductions, for any fixed nonempty alphabets of primitive tests and primitive actions.
+\end{theorem}
+\begin{proof}
+Pick one primitive test \(b\) and one primitive action \(p\). For guarded words whose actions are all \(p\), represent the successive \(b\)-values as a bit string. Both programs built below ignore any other tests.
+
+Take an explicit directed graph on \(0,\dots,n-1\) with distinguished vertices \(s,t\), and add a self-loop at \(t\). Write \(k=\max(1,\lceil\log_2 n\rceil)\). Encode a vertex by a marker 1 followed by the \(k\) binary digits of its index. The candidate words consist of a positive even number of vertex blocks, followed by two zero bits, with \(p\) between every neighboring pair of bits. Write \(\mathrm{Skip}\) for \(k+1\) sequential \(p\)'s. From a known marker 1, a parser uses \(p\) to reach the first data bit, then a depth-\(k\) binary conditional trie to consume the data. Each internal trie node is \emph{if b then (p; right) else (p; left)}. A leaf uses its decoded index to choose a fixed continuation. All the parsers are ordinary syntax trees.
+
+Define \(E\) by the following program.
+\begin{enumerate}
+\item Test that the current bit is 1. Parse two blocks, checking the second marker explicitly, and reject unless the codes \(u,v\) are valid, \(u=s\), and \(u\to v\) is an edge. If the next boundary is 0, require \(v=t\).
+\item While \(b\), parse another pair with the same checks except \(u=s\).
+\item Advance once using \(p\), then test \(\neg b\).
+\end{enumerate}
+Thus the pair loops exit at the first footer zero and successful termination is at the second. Exactly the candidate words starting at \(s\), ending at \(t\), and having all edges at left positions \(0,2,4,\dots\) belong to \(L(E)\).
+
+Define \(F\) by executing \(\mathrm{Skip}\) once, then running a while loop guarded by \(b\). Its body reads one block \(u\). If the next boundary is 0, the body does nothing further. Otherwise it parses a second block \(v\). For a present edge \(u\to v\) it does nothing further, and for a missing edge it executes
+\[
+(\mathrm{while}\ b\ \mathrm{do\ Skip});p.
+\]
+After the outer loop it terminates. This tests the shifted pairs \((1,2),(3,4),\dots\) on \(E\)-words. On an invalid shifted edge, the inner loop consumes all remaining vertex blocks, ending at the first footer zero. The final \(p\) moves to the second zero; the outer guard is then false, so \(F\) accepts the whole candidate word. If every shifted edge is valid, \(F\) consumes the final unpaired block and stops at the first zero. One action of the \(E\)-word remains unconsumed, so \(F\) does not accept the whole word.
+
+Consequently \(L(E)\setminus L(F)\) consists of encodings of the even-vertex directed \(s\)-to-\(t\) walks in the augmented graph, with arbitrary values for unused tests. Such a walk exists exactly when \(t\) is reachable from \(s\), since the loop pads the parity when needed and cannot create reachability before the first visit to \(t\). If \(s=t\), the loop gives a walk with two vertex blocks. The construction therefore reduces nonreachability to inclusion.
+
+Each pair parser traverses at most \(2k\) binary tests per path, with \(O(4^k)\) trie size before continuations. The only nonconstant suffix is the inlined skip-rest branch, of size \(O(k)\) at a leaf. Both output trees have size \(O(n^2\log(n+1))\). A logspace transducer outputs the trees in depth-first order using the path of \(2k\) bits, parser phase and counters. The path records both indices for any needed edge query, which is resolved by scanning the graph input. This proves logspace uniformity. Nonreachability is NL-complete by the equality of NL and coNL. Combining the lower bound with the source's upper bound proves the claim.
+\end{proof}
+
+\section{A four-vertex trace}
+For blocks \(s,u,v,t\), \(E\) checks \(s\to u\) and \(v\to t\). Starting at the marker of \(u\), \(F\) checks only \(u\to v\). If it fails, \(F\) skips the \(t\) block and consumes the full footer. If it passes, \(F\) reads \(t\) as the final unpaired block and stops one atom short of the end. This is the same parity mechanism as in the general reduction.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

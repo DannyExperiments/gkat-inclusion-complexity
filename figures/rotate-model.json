@@ -1,0 +1,116 @@
+{
+  "title": "Two parsers check complementary edges",
+  "caption": "For a four-vertex encoded walk, E checks edges 0→1 and 2→3 in the front row. F checks edge 1→2 in the back row. Vertical links identify the same vertex positions in the two passes. The footer distinguishes stopping early from accepting the whole word.",
+  "points": [
+    [
+      "0",
+      0,
+      0,
+      0
+    ],
+    [
+      "1",
+      1,
+      0,
+      0
+    ],
+    [
+      "2",
+      2,
+      0,
+      0
+    ],
+    [
+      "3",
+      3,
+      0,
+      0
+    ],
+    [
+      "0",
+      0,
+      1,
+      1
+    ],
+    [
+      "1",
+      1,
+      1,
+      1
+    ],
+    [
+      "2",
+      2,
+      1,
+      1
+    ],
+    [
+      "3",
+      3,
+      1,
+      1
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "axes": [
+    "Walk position",
+    "Parser lane",
+    "Schematic layer"
+  ],
+  "note": "The two rows duplicate the same four positions. The footer is described in the proof and is outside this edge-check diagram.",
+  "problem": "Q3560",
+  "legend": [
+    "Edges checked by E",
+    "Edge checked by F",
+    "Same walk position"
+  ],
+  "arrows": false,
+  "edgeGroups": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "pointGroups": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+  ]
+}

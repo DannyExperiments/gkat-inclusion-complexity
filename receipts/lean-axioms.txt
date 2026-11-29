@@ -1,0 +1,3 @@
+'GuardedPositions.even_or_shifted_pair' depends on axioms: [propext, Quot.sound]
+'GuardedPositions.advance_pair' depends on axioms: [propext]
+'GuardedPositions.last_block_and_footer' depends on axioms: [propext, Quot.sound]
